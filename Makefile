@@ -16,5 +16,17 @@ inspector:
 
 # Запуск агента, который будет взаимодействовать с MCP сервером
 agent:
-	python main.py
-	
+	uv run python main.py
+
+.PHONY: test experiments
+
+test:
+	uv run pytest -q
+
+# результаты и лог агента пишутся в results/
+experiments:
+	uv run python -m experiments.tools
+	uv run python -m experiments.transports
+	uv run python -m experiments.prompts
+	uv run python -m experiments.resources
+	uv run python -m experiments.agent

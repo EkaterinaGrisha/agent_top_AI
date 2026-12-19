@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-19T15:44:41",
+  "connections": 5,
+  "calls": 100,
+  "parallel_clients": 10,
+  "parallel_calls": 20,
+  "stdio": {
+    "sequential": {
+      "connect_ms_median": 330.4,
+      "connect_ms": [
+        335.0,
+        327.0,
+        330.4,
+        332.7,
+        327.8
+      ],
+      "call_ms_median": 1.08,
+      "call_ms_p95": 1.31
+    },
+    "parallel": {
+      "connect_all_s": 0.67,
+      "calls_s": 0.08,
+      "processes": 10,
+      "rss_mb": 798.3
+    }
+  },
+  "streamable-http": {
+    "sequential": {
+      "connect_ms_median": 4.5,
+      "connect_ms": [
+        87.6,
+        4.5,
+        4.7,
+        4.5,
+        4.5
+      ],
+      "call_ms_median": 1.71,
+      "call_ms_p95": 2.02
+    },
+    "parallel": {
+      "connect_all_s": 0.04,
+      "calls_s": 0.25,
+      "processes": 1,
+      "rss_mb": 84.4
+    }
+  }
+}
