@@ -2,7 +2,6 @@ import sys
 from pathlib import Path
 
 from langchain.agents import create_agent
-from langchain_core.messages import ToolMessage
 from langchain_gigachat import GigaChat
 from langchain_mcp_adapters.client import MultiServerMCPClient
 from langchain_openai import ChatOpenAI
@@ -26,20 +25,6 @@ SYSTEM_PROMPT = (
     "используй инструмент search, а чтобы прочитать найденную страницу - fetch_content."
 )
 
-
-def get_tools_used(response):
-    """
-    Извлекает информацию об инструментах, использованных в ответе агента.
-    """
-    tools = []
-    for m in response["messages"]:
-        if isinstance(m, ToolMessage):
-            tools.append({
-                "name": m.name,
-                "result": m.content,
-                "tool_call_id": m.tool_call_id
-            })
-    return tools
 
 def get_resource_content(resources, uri="entry-weather-example://weather-letter"):
     """
